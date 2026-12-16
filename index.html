@@ -83,17 +83,16 @@
       background: var(--stage);
       border-radius: var(--radius);
       height: 100%;
-      min-height: 560px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 40px;
-      padding: 24px;
+      gap: 12px;
+      padding: 16px;
     }
     .phone {
       position: relative;
-      width: 290px;
-      aspect-ratio: 9 / 19.5;
+      /* Sized by the screen inside, so the frame always matches the video. */
       background: #111;
       border-radius: 44px;
       padding: 11px;
@@ -102,8 +101,9 @@
     }
     .screen {
       position: relative;
-      width: 100%;
-      height: 100%;
+      height: min(calc(100vh - 192px), 838px);
+      min-height: 500px;
+      aspect-ratio: 1206 / 2622; /* iPhone recording ratio */
       border-radius: 34px;
       overflow: hidden;
       background: #fff;
@@ -111,10 +111,13 @@
     .screen video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       background: #fff;
     }
+    /* Fullscreen: show the whole portrait video instead of cropping it. */
+    .screen video:fullscreen { object-fit: contain; background: #000; }
+    .screen video:-webkit-full-screen { object-fit: contain; background: #000; }
     .placeholder {
       position: absolute;
       inset: 0;
@@ -133,15 +136,13 @@
     .screen.missing .placeholder { display: flex; }
     .screen.missing video { visibility: hidden; }
 
-    .info { max-width: 300px; }
-    .info h2 { margin: 0 0 8px; font-size: 24px; }
-    .info p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
-    .info .hint { font-size: 13px; }
+    .info { text-align: center; max-width: 520px; }
+    .info h2 { margin: 0 0 2px; font-size: 18px; }
+    .info p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
 
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
-      .stage { flex-direction: column; gap: 20px; min-height: 0; }
-      .info { text-align: center; }
+      .screen { height: auto; min-height: 0; width: min(268px, 75vw); }
       .item { min-height: 96px; font-size: 16px; }
     }
   </style>
@@ -159,6 +160,10 @@
       <div class="bar" id="video-title">Video Recording</div>
       <div class="panel">
         <div class="stage">
+          <div class="info">
+            <h2 id="feature-name"></h2>
+            <p id="feature-desc"></p>
+          </div>
           <div class="phone">
             <div class="screen" id="screen">
               <video id="player" controls muted playsinline preload="metadata"></video>
@@ -167,11 +172,6 @@
                 <span>Video coming soon</span>
               </div>
             </div>
-          </div>
-          <div class="info">
-            <h2 id="feature-name"></h2>
-            <p id="feature-desc"></p>
-            <p class="hint">Select a feature on the left to play its video.</p>
           </div>
         </div>
       </div>
