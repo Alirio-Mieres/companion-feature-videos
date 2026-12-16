@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companion – Feature Videos</title>
+  <style>
+    :root {
+      --bar: #45443f;
+      --panel: #f1f0ee;
+      --stage: #e4e2de;
+      --card: #ffffff;
+      --text: #3d3c38;
+      --muted: #6b6a65;
+      --accent: #ffb81c;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 380px) 1fr;
+      gap: 12px;
+      max-width: 1200px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+    .col { display: flex; flex-direction: column; min-width: 0; }
+    .bar {
+      background: var(--bar);
+      color: #fff;
+      font-weight: 700;
+      font-size: 19px;
+      text-align: center;
+      padding: 7px 12px;
+    }
+    .panel {
+      background: var(--panel);
+      padding: 10px;
+      border-radius: 0 0 var(--radius) var(--radius);
+      flex: 1;
+    }
+
+    /* Menu */
+    .menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .item {
+      appearance: none;
+      border: 2px solid transparent;
+      background: var(--card);
+      border-radius: var(--radius);
+      min-height: 124px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.25;
+      transition: border-color .15s, box-shadow .15s, transform .15s;
+    }
+    .item:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); transform: translateY(-1px); }
+    .item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .item[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 4px 14px rgba(255,184,28,.25); }
+    .item svg { width: 30px; height: 30px; stroke: var(--text); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Stage */
+    .stage {
+      background: var(--stage);
+      border-radius: var(--radius);
+      height: 100%;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 24px;
+    }
+    .phone {
+      position: relative;
+      width: 290px;
+      aspect-ratio: 9 / 19.5;
+      background: #111;
+      border-radius: 44px;
+      padding: 11px;
+      box-shadow: 0 0 0 2px #2b2b2b, 0 18px 40px rgba(0,0,0,.25);
+      flex-shrink: 0;
+    }
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+    }
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      background: #fafafa;
+    }
+    .placeholder svg { width: 40px; height: 40px; stroke: var(--muted); fill: none; stroke-width: 1.5; }
+    .screen.missing .placeholder { display: flex; }
+    .screen.missing video { visibility: hidden; }
+
+    .info { max-width: 300px; }
+    .info h2 { margin: 0 0 8px; font-size: 24px; }
+    .info p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+    .info .hint { font-size: 13px; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .stage { flex-direction: column; gap: 20px; min-height: 0; }
+      .info { text-align: center; }
+      .item { min-height: 96px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="col" aria-labelledby="features-title">
+      <div class="bar" id="features-title">Features</div>
+      <div class="panel">
+        <nav class="menu" id="menu" aria-label="Features"></nav>
+      </div>
+    </section>
+
+    <section class="col" aria-labelledby="video-title">
+      <div class="bar" id="video-title">Video Recording</div>
+      <div class="panel">
+        <div class="stage">
+          <div class="phone">
+            <div class="screen" id="screen">
+              <video id="player" controls muted playsinline preload="metadata"></video>
+              <div class="placeholder">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>
+                <span>Video coming soon</span>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <h2 id="feature-name"></h2>
+            <p id="feature-desc"></p>
+            <p class="hint">Select a feature on the left to play its video.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // To add or replace a video, drop the .mp4 in /videos with the name below.
+    const FEATURES = [
+      { id: "get-started", name: "Get Started",
+        desc: "Step-by-step tasks to get ready for the upcoming block.",
+        icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M8.5 14l2.5 2.5 4.5-5"/>' },
+      { id: "registration", name: "Registration",
+        desc: "Choose courses and register for the next block from your phone.",
+        icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/>' },
+      { id: "degree-progress", name: "Degree Progress",
+        desc: "See completed, current and remaining courses toward your degree.",
+        icon: '<path d="M3 20h18"/><rect x="5" y="13" width="3" height="5"/><rect x="10.5" y="9" width="3" height="9"/><rect x="16" y="5" width="3" height="13"/>' },
+      { id: "endorsement", name: "Ecclesiastical Endorsement",
+        desc: "Check your endorsement status and start a new request.",
+        icon: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 14.5l2.5 2.5 4.5-5"/>' },
+      { id: "mentor", name: "Mentor",
+        desc: "Meet your mentor and message them directly.",
+        icon: '<circle cx="8" cy="8" r="3.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M14 4h7v6h-3l-2 2v-2h-2z"/>' },
+      { id: "ai-assistant", name: "AI Assistant",
+        desc: "Ask questions and get instant answers about Pathway.",
+        icon: '<path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 3v4M16 5h4"/>' },
+      { id: "student-id", name: "Student ID Card",
+        desc: "Your digital student ID, always with you.",
+        icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h4M14 13h4"/>' },
+      { id: "push-notifications", name: "Push Notifications",
+        desc: "Never miss a deadline with timely reminders.",
+        icon: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>' },
+    ];
+
+    const menu = document.getElementById("menu");
+    const player = document.getElementById("player");
+    const screen = document.getElementById("screen");
+    const nameEl = document.getElementById("feature-name");
+    const descEl = document.getElementById("feature-desc");
+
+    FEATURES.forEach(f => {
+      const btn = document.createElement("button");
+      btn.className = "item";
+      btn.type = "button";
+      btn.dataset.id = f.id;
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${f.icon}</svg><span>${f.name}</span>`;
+      btn.addEventListener("click", () => select(f.id, true));
+      menu.appendChild(btn);
+    });
+
+    function select(id, autoplay) {
+      const f = FEATURES.find(x => x.id === id) || FEATURES[0];
+      menu.querySelectorAll(".item").forEach(b =>
+        b.setAttribute("aria-pressed", String(b.dataset.id === f.id)));
+      nameEl.textContent = f.name;
+      descEl.textContent = f.desc;
+      screen.classList.remove("missing");
+      player.src = `videos/${f.id}.mp4`;
+      if (autoplay) player.play().catch(() => {});
+      if (location.hash !== `#${f.id}`) history.replaceState(null, "", `#${f.id}`);
+    }
+
+    player.addEventListener("error", () => screen.classList.add("missing"));
+    window.addEventListener("hashchange", () => select(location.hash.slice(1), true));
+    select(location.hash.slice(1), false);
+  </script>
+</body>
+</html>
